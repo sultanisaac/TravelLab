@@ -1,6 +1,7 @@
 import React from "react";
 import { setRequestLocale } from "next-intl/server";
 import { Navbar } from "@/components/marketing/navbar";
+import { PrototypeBanner } from "@/components/shared/prototype-banner";
 import { getSessionUser } from "@/server/auth/session-read";
 
 export default async function BookingLayout({
@@ -15,9 +16,14 @@ export default async function BookingLayout({
   const user = await getSessionUser();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7F8FC]">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F7F8FC]">
       <Navbar user={user ? { id: user.id, name: user.name, role: user.role } : null} />
       <main className="flex-1 py-10">{children}</main>
+      <footer className="bg-[#121E32] px-4 py-6">
+        <div className="mx-auto max-w-6xl">
+          <PrototypeBanner placement="footer" />
+        </div>
+      </footer>
     </div>
   );
 }

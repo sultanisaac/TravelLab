@@ -5,9 +5,11 @@ test.describe("TravelLab End-to-End Acceptance Suite", () => {
     page,
     context,
   }) => {
-    // Start on Indonesian Home
+    // Start on Indonesian Home and verify top + footer prototype banners
     await page.goto("/id");
     await expect(page.locator("html")).toHaveAttribute("lang", "id");
+    await expect(page.getByTestId("prototype-banner-top")).toBeVisible();
+    await expect(page.getByTestId("prototype-banner-footer")).toBeVisible();
 
     // Check zero horizontal overflow at desktop 1280px
     const overflowDesktop = await page.evaluate(
@@ -75,8 +77,14 @@ test.describe("TravelLab End-to-End Acceptance Suite", () => {
   test("3. Auth RBAC & row-level ownership: jamaah gets 403 on another booking, /agency, and /admin (Phase 4)", async ({
     page,
   }) => {
-    // Login as Jamaah Ahmad Fauzi in EN locale -> verify EN stays after login & logout (§5.4 #3)
+    // Verify grouped 2-2-2 test account cards on login page (2 Jamaah, 2 Agency, 2 Admin)
     await page.goto("/en/login");
+    await expect(page.getByTestId("demo-login-jamaah@travellab.id")).toBeVisible();
+    await expect(page.getByTestId("demo-login-siti@travellab.id")).toBeVisible();
+    await expect(page.getByTestId("demo-login-cs@travellab.id")).toBeVisible();
+    await expect(page.getByTestId("demo-login-dokumen@travellab.id")).toBeVisible();
+    await expect(page.getByTestId("demo-login-admin@travellab.id")).toBeVisible();
+    await expect(page.getByTestId("demo-login-admin2@travellab.id")).toBeVisible();
     await page.getByTestId("demo-login-jamaah@travellab.id").click();
     await page.waitForURL("**/en/portal");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");

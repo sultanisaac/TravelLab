@@ -205,6 +205,13 @@
     "downloadCalendar": "Tambahkan ke Kalender (.ics)",
     "goToPortal": "Buka Portal Jamaah"
   },
+  "prototype": {
+    "badge": "PROTOTIPE",
+    "topMessage": "Website ini adalah prototipe interaktif TravelLab dengan data demo & simulasi pembayaran.",
+    "tryAccounts": "Coba Akun Testing",
+    "footerTitle": "Pemberitahuan Prototipe",
+    "footerMessage": "Website ini merupakan prototipe fungsional TravelLab untuk keperluan uji coba dan demonstrasi. Seluruh paket, jadwal, dokumen, serta pembayaran Xendit menggunakan data demo/simulasi."
+  },
   "auth": {
     "loginTitle": "Masuk ke Akun TravelLab",
     "loginSubtitle": "Akses Portal Jamaah, Agensi, atau Admin dengan satu akun.",
@@ -215,7 +222,11 @@
     "name": "Nama Lengkap",
     "phone": "Nomor WhatsApp",
     "forgotPassword": "Lupa Kata Sandi?",
-    "demoAccounts": "Akun Demo Cepat (Mode Lokal)",
+    "demoAccounts": "Akun Testing Cepat (Prototipe)",
+    "demoSubtitle": "Klik satu kali untuk mencoba Portal Jamaah, Agensi, atau Admin.",
+    "groupJamaah": "Akun Jamaah (2)",
+    "groupAgency": "Akun Agensi (2)",
+    "groupAdmin": "Akun Admin (2)",
     "noAccount": "Belum punya akun?",
     "haveAccount": "Sudah punya akun?"
   },

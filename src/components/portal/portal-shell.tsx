@@ -28,11 +28,13 @@ import {
   FileSpreadsheet,
   Inbox,
   Type,
+  Globe,
 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { LanguageToggle } from "@/components/shared/language-toggle";
 import { CurrencyToggle } from "@/components/shared/currency-toggle";
+import { PrototypeBanner } from "@/components/shared/prototype-banner";
 import { cn } from "@/lib/utils";
 import type { AppPathname } from "@/i18n/routing";
 import type { Role } from "@/types/schemas";
@@ -233,6 +235,17 @@ export function PortalShell({
               <div className="truncate text-[11px] text-slate-400">{user.role}</div>
             </div>
           )}
+          <Link
+            href="/"
+            title={locale === "en" ? "Public Website" : "Website Publik"}
+            className={cn(
+              "flex w-full items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/15 hover:text-white",
+              collapsed && "justify-center px-0",
+            )}
+          >
+            <Globe className="h-4 w-4 shrink-0 text-[#E8B44A]" />
+            {!collapsed && <span>{locale === "en" ? "Public Website" : "Website Publik"}</span>}
+          </Link>
           <button
             type="button"
             onClick={handleLogout}
@@ -251,6 +264,7 @@ export function PortalShell({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
+        <PrototypeBanner placement="top" />
         {/* Top bar */}
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[#DDE3EF] bg-white/95 px-4 backdrop-blur-md sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
@@ -266,6 +280,43 @@ export function PortalShell({
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
+            {user.role === "admin" && (
+              <div className="hidden items-center gap-1 rounded-full border border-[#DDE3EF] bg-[#F7F8FC] p-0.5 text-[11px] font-semibold lg:flex">
+                <Link
+                  href="/admin"
+                  className={cn(
+                    "rounded-full px-2.5 py-1 transition-colors",
+                    pathname.startsWith("/admin")
+                      ? "bg-[#1D2D4A] text-white"
+                      : "text-[#64748B] hover:text-[#1D2D4A]",
+                  )}
+                >
+                  Admin
+                </Link>
+                <Link
+                  href="/agency"
+                  className={cn(
+                    "rounded-full px-2.5 py-1 transition-colors",
+                    pathname.startsWith("/agency")
+                      ? "bg-[#1D2D4A] text-white"
+                      : "text-[#64748B] hover:text-[#1D2D4A]",
+                  )}
+                >
+                  Agency
+                </Link>
+                <Link
+                  href="/portal"
+                  className={cn(
+                    "rounded-full px-2.5 py-1 transition-colors",
+                    pathname.startsWith("/portal")
+                      ? "bg-[#1D2D4A] text-white"
+                      : "text-[#64748B] hover:text-[#1D2D4A]",
+                  )}
+                >
+                  Jamaah
+                </Link>
+              </div>
+            )}
             {user.role === "jamaah" && (
               <button
                 type="button"
@@ -295,7 +346,10 @@ export function PortalShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="mx-auto w-full max-w-7xl flex-1 space-y-8 p-4 sm:p-6 lg:p-8">
+          <div>{children}</div>
+          <PrototypeBanner placement="footer" />
+        </main>
       </div>
 
       {/* Mobile Fixed Bottom Navigation (Horizontal scroll, zero overflow at 375px) */}

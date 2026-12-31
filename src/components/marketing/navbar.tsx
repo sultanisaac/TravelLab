@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LanguageToggle } from "@/components/shared/language-toggle";
 import { CurrencyToggle } from "@/components/shared/currency-toggle";
+import { PrototypeBanner } from "@/components/shared/prototype-banner";
 import { useCompare } from "@/components/providers/app-providers";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -53,6 +54,7 @@ export function Navbar({
 
   return (
     <header className="sticky top-0 z-40 w-full">
+      <PrototypeBanner placement="top" />
       {announcementText && (
         <div className="bg-[#121E32] px-4 py-2 text-center text-xs font-medium text-[#FDF8EF]">
           <span className="mr-2 inline-block rounded-full bg-[#C8952A] px-2 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase">

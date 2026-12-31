@@ -2,6 +2,7 @@ import React from "react";
 import { Compass, MapPin, Phone, Mail, ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { PrototypeBanner } from "@/components/shared/prototype-banner";
 import { getLocalizedText } from "@/lib/utils";
 import type { BusinessSettings } from "@/types/schemas";
 
@@ -12,6 +13,9 @@ export async function Footer({ settings, locale }: { settings: BusinessSettings;
   return (
     <footer className="border-t border-white/10 bg-[#121E32] text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mb-10">
+          <PrototypeBanner placement="footer" />
+        </div>
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand & Licenses */}
           <div className="space-y-4">

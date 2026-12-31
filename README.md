@@ -47,7 +47,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | Document Officer                   | Dimas Pratama      | `dokumen@travellab.id`    | `TravelLabDemo123!`  |
 | Finance                            | Yusuf Hidayat      | `finance@travellab.id`    | `TravelLabDemo123!`  |
 | Tour Leader / Muthawwif            | Ustadz Hasan Basri | `tourleader@travellab.id` | `TravelLabDemo123!`  |
-| Admin (Owner)                      | H. Abdullah Rahman | `admin@travellab.id`      | `TravelLabAdmin123!` |
+| Admin (Owner 1)                    | H. Abdullah Rahman | `admin@travellab.id`      | `TravelLabAdmin123!` |
+| Admin (Co-Owner 2)                 | Hj. Fatimah Zahra  | `admin2@travellab.id`     | `TravelLabAdmin123!` |
 
 **Seed Promo Codes:**
 

@@ -205,6 +205,13 @@
     "downloadCalendar": "Add to Calendar (.ics)",
     "goToPortal": "Open Jamaah Portal"
   },
+  "prototype": {
+    "badge": "PROTOTYPE",
+    "topMessage": "This website is an interactive TravelLab prototype using demo data and simulated checkout.",
+    "tryAccounts": "Try Test Accounts",
+    "footerTitle": "Prototype Notice",
+    "footerMessage": "This website is a functional TravelLab prototype for testing and demonstration. Packages, departures, documents, and Xendit payments use demo or simulated data."
+  },
   "auth": {
     "loginTitle": "Sign In to TravelLab",
     "loginSubtitle": "Access the Jamaah, Agency, or Admin Portal from one account.",
@@ -215,7 +222,11 @@
     "name": "Full Name",
     "phone": "WhatsApp Number",
     "forgotPassword": "Forgot Password?",
-    "demoAccounts": "Quick Demo Sign-In (Local Mode)",
+    "demoAccounts": "Quick Test Accounts (Prototype)",
+    "demoSubtitle": "One-click sign-in to test the Jamaah, Agency, or Admin Portal.",
+    "groupJamaah": "Jamaah Accounts (2)",
+    "groupAgency": "Agency Accounts (2)",
+    "groupAdmin": "Admin Accounts (2)",
     "noAccount": "Don't have an account?",
     "haveAccount": "Already have an account?"
   },

@@ -168,6 +168,23 @@ export async function seedDatabase(): Promise<{
       createdAt: subDays(now, 120).toISOString(),
       updatedAt: nowIso,
     },
+    {
+      id: "user-admin-2",
+      name: "Hj. Fatimah Zahra",
+      email: "admin2@travellab.id",
+      phone: "6281255558888",
+      passwordHash: adminHash,
+      role: "admin",
+      emailVerified: true,
+      mustChangePassword: false,
+      preferredLocale: "id",
+      preferredCurrency: "IDR",
+      elderlyMode: false,
+      assignedDepartureIds: [],
+      active: true,
+      createdAt: subDays(now, 120).toISOString(),
+      updatedAt: nowIso,
+    },
   ];
 
   for (const user of demoUsers) {
