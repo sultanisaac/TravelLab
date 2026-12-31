@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dream Tour / TravelLab Brand Tokens (§3.1) */
+  --color-brand-navy: #1d2d4a;
+  --color-brand-navy-dark: #121e32;
+  --color-brand-navy-mid: #253a5e;
+  --color-brand-navy-light: #2e4a78;
+  --color-brand-gold: #c8952a;
+  --color-brand-gold-light: #e8b44a;
+  --color-brand-gold-pale: #fdf8ef;
+  --color-surface-off-white: #f7f8fc;
+  --color-surface-muted: #f0f2f7;
+  --color-border-default: #dde3ef;
+  --color-text-strong: #1a1a2e;
+  --color-text-muted: #64748b;
+  --color-whatsapp: #25d366;
+  --color-status-success: #1e8449;
+  --color-status-warning: #f59e0b;
+  --color-status-danger: #c0392b;
+  --color-status-info: #2e4a78;
+
+  /* shadcn/ui semantic mapping */
+  --color-background: #ffffff;
+  --color-foreground: #1a1a2e;
+  --color-card: #ffffff;
+  --color-card-foreground: #1a1a2e;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1a1a2e;
+  --color-primary: #1d2d4a;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f0f2f7;
+  --color-secondary-foreground: #1d2d4a;
+  --color-muted: #f0f2f7;
+  --color-muted-foreground: #64748b;
+  --color-accent: #c8952a;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #c0392b;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #dde3ef;
+  --color-input: #dde3ef;
+  --color-ring: #c8952a;
+
+  /* Typography */
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-amiri), "Noto Naskh Arabic", serif;
+
+  /* Radius & Shadows */
+  --radius-card: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 50px;
+  --shadow-card: 0 4px 24px rgba(29, 45, 74, 0.1);
+  --shadow-card-hover: 0 8px 48px rgba(29, 45, 74, 0.16);
+}
+
+:root {
+  --brand-navy: #1d2d4a;
+  --brand-navy-dark: #121e32;
+  --brand-navy-mid: #253a5e;
+  --brand-navy-light: #2e4a78;
+  --brand-gold: #c8952a;
+  --brand-gold-light: #e8b44a;
+  --brand-gold-pale: #fdf8ef;
+  --surface-off-white: #f7f8fc;
+  --surface-muted: #f0f2f7;
+  --border: #dde3ef;
+  --text-strong: #1a1a2e;
+  --text-muted: #64748b;
+  --white: #ffffff;
+  --whatsapp: #25d366;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 4px 24px rgba(29, 45, 74, 0.1);
+  --shadow-hover: 0 8px 48px rgba(29, 45, 74, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--text-strong);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  max-width: 100vw;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Elderly-friendly portal mode */
+.elderly-mode {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+}
+
+/* Subtle gold shimmer animation for primary CTAs */
+@keyframes tl-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  40%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: tl-shimmer 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Slow Ken Burns zoom for hero imagery */
+@keyframes tl-ken-burns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+.animate-ken-burns {
+  animation: tl-ken-burns 16s ease-in-out infinite alternate;
+}
+
+/* Subtle Islamic geometric pattern overlay */
+.islamic-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C8952A' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M32 4 L40 24 L60 32 L40 40 L32 60 L24 40 L4 32 L24 24 Z'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cta-shimmer::after,
+  .animate-ken-burns {
+    animation: none !important;
+  }
+}

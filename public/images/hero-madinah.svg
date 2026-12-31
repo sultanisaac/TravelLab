@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#121E32"/>
+      <stop offset="55%" stop-color="#1F3659"/>
+      <stop offset="100%" stop-color="#2E4A78"/>
+    </linearGradient>
+    <radialGradient id="domeGlow" cx="50%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#E8B44A" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#1D2D4A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky2)"/>
+  <rect width="1600" height="900" fill="url(#domeGlow)"/>
+  <!-- Nabawi Minarets -->
+  <g fill="#121E32">
+    <rect x="330" y="180" width="28" height="440"/><polygon points="344,120 330,180 358,180"/>
+    <rect x="1242" y="180" width="28" height="440"/><polygon points="1256,120 1242,180 1270,180"/>
+  </g>
+  <!-- Green Dome of Masjid Nabawi -->
+  <path d="M680 560 Q800 350 920 560 Z" fill="#1E8449" stroke="#C8952A" stroke-width="3"/>
+  <circle cx="800" cy="430" r="8" fill="#E8B44A"/>
+  <!-- Iconic Nabawi Courtyard Umbrellas -->
+  <g fill="#FDF8EF" fill-opacity="0.18" stroke="#C8952A" stroke-opacity="0.45" stroke-width="2">
+    <polygon points="220,620 360,570 500,620 360,645"/>
+    <polygon points="520,620 660,570 800,620 660,645"/>
+    <polygon points="800,620 940,570 1080,620 940,645"/>
+    <polygon points="1100,620 1240,570 1380,620 1240,645"/>
+  </g>
+  <rect y="640" width="1600" height="260" fill="#121E32" opacity="0.88"/>
+</svg>
+

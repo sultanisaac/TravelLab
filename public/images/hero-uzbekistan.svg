@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="uzsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#121E32"/>
+      <stop offset="60%" stop-color="#1D3D6B"/>
+      <stop offset="100%" stop-color="#2E4A78"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#uzsky)"/>
+  <!-- Registan Turquoise Domes -->
+  <path d="M620 560 Q800 320 980 560 Z" fill="#1E6B7B" stroke="#C8952A" stroke-width="3"/>
+  <path d="M320 590 Q440 440 560 590 Z" fill="#1E6B7B" stroke="#C8952A" stroke-width="2"/>
+  <path d="M1040 590 Q1160 440 1280 590 Z" fill="#1E6B7B" stroke="#C8952A" stroke-width="2"/>
+  <rect x="650" y="550" width="300" height="170" fill="#121E32" stroke="#C8952A" stroke-width="2"/>
+  <path d="M740 720 L740 620 Q800 560 860 620 L860 720 Z" fill="#0A1220"/>
+  <rect y="715" width="1600" height="185" fill="#0F1B2E"/>
+</svg>
+

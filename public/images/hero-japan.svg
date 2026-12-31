@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="jpsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1D2D4A"/>
+      <stop offset="65%" stop-color="#2E4A78"/>
+      <stop offset="100%" stop-color="#E8B44A" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#jpsky)"/>
+  <circle cx="1180" cy="240" r="90" fill="#FDF8EF" opacity="0.2"/>
+  <!-- Mount Fuji Silhouette -->
+  <polygon points="800,260 320,680 1280,680" fill="#121E32"/>
+  <polygon points="800,260 670,375 735,365 800,400 865,365 930,375" fill="#FDF8EF" opacity="0.9"/>
+  <rect y="670" width="1600" height="230" fill="#0F1B2E"/>
+  <path d="M0 740 Q400 710 800 740 T1600 740" stroke="#C8952A" stroke-opacity="0.35" stroke-width="3" fill="none"/>
+</svg>
+

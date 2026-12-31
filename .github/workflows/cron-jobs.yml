@@ -1,0 +1,83 @@
+name: TravelLab Scheduled Cron Jobs
+
+on:
+  schedule:
+    # Maintenance: every 15 minutes
+    - cron: "*/15 * * * *"
+    # Payment reminders: 01:00 UTC (08:00 WIB)
+    - cron: "0 1 * * *"
+    # Document reminders: 02:00 UTC (09:00 WIB)
+    - cron: "0 2 * * *"
+    # Trip & Manasik reminders: 03:00 UTC (10:00 WIB)
+    - cron: "0 3 * * *"
+    # Sanitized Redis backup: 20:00 UTC (03:00 WIB)
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Select which cron job to run manually"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - maintenance
+          - payment-reminders
+          - document-reminders
+          - trip-reminders
+          - backup
+
+jobs:
+  run-cron:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Invoke TravelLab Cron Endpoints
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          MANUAL_JOB: ${{ github.event.inputs.job }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "APP_URL or CRON_SECRET GitHub Actions secret is not configured yet. Skipping gracefully."
+            exit 0
+          fi
+
+          BASE_URL="${APP_URL%/}"
+
+          call_job() {
+            local job_name="$1"
+            echo "Calling $BASE_URL/api/cron/$job_name ..."
+            HTTP_STATUS=$(curl -sS -o /tmp/cron_out.json -w "%{http_code}" \
+              -H "Authorization: Bearer $CRON_SECRET" \
+              "$BASE_URL/api/cron/$job_name")
+            cat /tmp/cron_out.json
+            echo ""
+            if [ "$HTTP_STATUS" -lt 200 ] || [ "$HTTP_STATUS" -ge 300 ]; then
+              echo "Cron job $job_name failed with HTTP $HTTP_STATUS"
+              exit 1
+            fi
+          }
+
+          if [ -n "$MANUAL_JOB" ]; then
+            if [ "$MANUAL_JOB" = "all" ]; then
+              call_job "maintenance"
+              call_job "payment-reminders"
+              call_job "document-reminders"
+              call_job "trip-reminders"
+              call_job "backup"
+            else
+              call_job "$MANUAL_JOB"
+            fi
+            exit 0
+          fi
+
+          case "$EVENT_SCHEDULE" in
+            "*/15 * * * *") call_job "maintenance" ;;
+            "0 1 * * *") call_job "payment-reminders" ;;
+            "0 2 * * *") call_job "document-reminders" ;;
+            "0 3 * * *") call_job "trip-reminders" ;;
+            "0 20 * * *") call_job "backup" ;;
+            *) call_job "maintenance" ;;
+          esac
+
